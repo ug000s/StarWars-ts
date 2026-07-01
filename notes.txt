@@ -1,0 +1,22 @@
+---local:---
+docker build -t star-wars:latest .
+docker run -p 8080:80 star-wars:latest
+docker run --name star-wars -d -p 8000:80 star-wars:latest
+docker stop star-wars
+docker rm star-wars
+docker rmi star-wars:latest
+
+--- for hub.docker.com:---
+docker build -t ijn123/star-wars:latest -t ijn123/star-wars:0.1.0 .
+docker run --name star-wars -d -p 8000:80 ijn123/star-wars:latest
+===
+docker run --name star-wars -d -p 8000:80 ijn123/star-wars
+
+---login---
+docker login
+---push---
+docker push ijn123/star-wars:latest
+docker push ijn123/star-wars:0.1.0
+
+---run---
+docker run --name star-wars -d -p 8000:80 ijn123/star-wars
